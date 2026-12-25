@@ -38,6 +38,8 @@ def main() -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as tmp:
             tmp.write(LINE + "\n")
+        # mkstemp creates 0600; make the entry readable by any judge user.
+        os.chmod(tmp_name, 0o644)
         os.replace(tmp_name, target)
     except BaseException:
         try:
